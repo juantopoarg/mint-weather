@@ -56,6 +56,7 @@ const SITE_URL = "https://www.argentina.gob.ar/smn";
 const ZONE = "America/Argentina/Buenos_Aires";
 const REFRESH_SECONDS = 900;
 const UPDATE_SECONDS = 43200;
+const STALE_HOURS = 72;
 const DEFAULT_LOCATION = {id: "ituzaingo-corrientes", name: "Ituzaingó", province: "Corrientes", lat: -27.5856, lon: -56.6881};
 const GESELL_ID = 87663;
 const SECTIONS = [
@@ -670,8 +671,8 @@ class PinamarWeather extends Desklet.Desklet {
             now, sunrise, sunset, currentAge,
             forecast: daily(this.data, now),
             forecastAge: ageHours(this.data.forecast?.updated, now),
-            recent: currentAge <= 24 ? current : null,
-            condition: currentAge <= 24 ? current?.weather : null,
+            recent: currentAge <= STALE_HOURS ? current : null,
+            condition: currentAge <= STALE_HOURS ? current?.weather : null,
             isNight: sunrise && sunset ? now < new Date(sunrise) || now > new Date(sunset) :
                 Number(LOCAL_HOUR.format(now).split(":")[0]) >= 20 || Number(LOCAL_HOUR.format(now).split(":")[0]) < 6
         };
