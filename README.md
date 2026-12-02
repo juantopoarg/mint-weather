@@ -1,10 +1,10 @@
-# Clima SMN para Cinnamon — Ituzaingó, Corrientes
+# Clima SMN para Cinnamon
 
 Widget de escritorio (desklet) para consultar el clima de localidades argentinas,
 con estética de vidrio, colores configurables e iconos animados.
 
 Basado en [clima-smn-cinnamon](https://github.com/leandroliwko/clima-smn-cinnamon) de Leandro Liwko (MIT).
-Esta versión usa Ituzaingó, Corrientes por defecto y agrega vista compacta con panel expandido centrado y
+Esta versión agrega vista compacta con panel expandido centrado y
 actualizaciones automáticas. Proyecto independiente, sin afiliación al SMN.
 
 ## Funciones
