@@ -643,8 +643,9 @@ class PinamarWeather extends Desklet.Desklet {
         const currentText = expanded(flow(true, "mintwx-readout"));
         const temperature = Number.isFinite(view.recent?.temperature) ? NUM.format(view.recent.temperature) + "°C" : "— °C";
         add(currentText, label(temperature, "mintwx-temp"),
-            wrapLabel(text(view.condition?.description) || "Observación sin datos", "mintwx-condition"),
-            label(`Hoy · Mín. ${temp(view.forecast.today.temp_min)}  ·  Máx. ${temp(view.forecast.today.temp_max)}`, "mintwx-muted"));
+            wrapLabel(text(view.condition?.description) || "Observación sin datos", "mintwx-condition"));
+        if (text(view.recent?.via)) currentText.add_child(label(`Datos de ${text(view.recent.via)}`, "mintwx-muted"));
+        add(currentText, label(`Hoy · Mín. ${temp(view.forecast.today.temp_min)}  ·  Máx. ${temp(view.forecast.today.temp_max)}`, "mintwx-muted"));
         add(hero, currentText, this.weatherIcon(weatherType(view.condition, view.isNight), 103));
         add(body, hero);
         if (!full) return;
@@ -689,7 +690,8 @@ class PinamarWeather extends Desklet.Desklet {
             Number.isFinite(current.station_id) ? `Estación ${current.station_id}` : "Estación SMN";
         const distance = Number.isFinite(current.location?.distance) ? ` · ${NUM.format(Math.round(current.location.distance))} km` : "";
         const prefix = age > 2 ? "Dato demorado · " : "";
-        return `${prefix}${station}${distance} · ${timeStamp(current.date, now)}`;
+        const via = text(current.via) ? `${text(current.via)} · ` : "";
+        return `${prefix}${via}${station}${distance} · ${timeStamp(current.date, now)}`;
     }
 
     renderMetrics(body, current, sunrise, sunset) {
