@@ -7,6 +7,10 @@ Basado en [clima-smn-cinnamon](https://github.com/leandroliwko/clima-smn-cinnamo
 Esta versión agrega vista compacta con panel expandido centrado y
 actualizaciones automáticas. Proyecto independiente, sin afiliación al SMN.
 
+**Donation:** If this project help you, you can give me a tip :)
+
+[![Donate](https://i.imgur.com/6pMw6P6.png)](https://www.paypal.com/donate/?hosted_button_id=Q9VZZG5U83NC8)
+
 ## Funciones
 
 - Búsqueda de localidad y provincia mediante Georef, con selección de coincidencias.
@@ -18,6 +22,7 @@ actualizaciones automáticas. Proyecto independiente, sin afiliación al SMN.
 - Color y transparencia configurables; animaciones opcionales.
 - Vista compacta; el botón ▲/▼ abre el detalle completo centrado en pantalla (Escape o clic fuera para cerrar).
 - Actualizaciones automáticas desde este repositorio (ver más abajo).
+- Sección "Acerca de" en Configurar y enlaces a GitHub y donaciones en el panel expandido.
 
 ## Requisitos y compatibilidad
 

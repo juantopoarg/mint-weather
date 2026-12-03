@@ -41,6 +41,11 @@
         "default": true,
         "description": "Animar los iconos del tiempo"
     },
+    "repetir-busqueda": {
+        "type": "button",
+        "description": "Buscar nuevamente",
+        "callback": "queueSearch"
+    },
     "actualizaciones": {
         "type": "header",
         "description": "Actualizaciones"
@@ -55,9 +60,22 @@
         "description": "Buscar actualización ahora",
         "callback": "checkUpdateNow"
     },
-    "repetir-busqueda": {
+    "acerca-de": {
+        "type": "header",
+        "description": "Acerca de"
+    },
+    "acerca-texto": {
+        "type": "label",
+        "description": "Donation: If this project help you, you can give me a tip :)"
+    },
+    "abrir-donacion": {
         "type": "button",
-        "description": "Buscar nuevamente",
-        "callback": "queueSearch"
+        "description": "Donar con PayPal",
+        "callback": "openDonation"
+    },
+    "abrir-repositorio": {
+        "type": "button",
+        "description": "Ver el repositorio en GitHub",
+        "callback": "openRepo"
     }
 }

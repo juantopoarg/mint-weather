@@ -57,6 +57,8 @@ const ZONE = "America/Argentina/Buenos_Aires";
 const REFRESH_SECONDS = 900;
 const UPDATE_SECONDS = 43200;
 const STALE_HOURS = 72;
+const REPO_URL = "https://github.com/juantopoarg/mint-weather";
+const DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=Q9VZZG5U83NC8";
 const DEFAULT_LOCATION = {id: "ituzaingo-corrientes", name: "Ituzaingó", province: "Corrientes", lat: -27.5856, lon: -56.6881};
 const GESELL_ID = 87663;
 const SECTIONS = [
@@ -466,6 +468,14 @@ class PinamarWeather extends Desklet.Desklet {
         }
     }
 
+    openRepo() {
+        sourceLink(REPO_URL);
+    }
+
+    openDonation() {
+        sourceLink(DONATE_URL);
+    }
+
     checkUpdateNow() {
         this.checkUpdate(true);
     }
@@ -787,6 +797,10 @@ class PinamarWeather extends Desklet.Desklet {
             this.attempt ? `SMN · consultado ${timeStamp(this.attempt, now)} · cada 15 min` : "SMN · actualiza cada 15 min";
         const source = action(label(status, "mintwx-muted"), "Abrir información oficial del SMN", () => sourceLink(SITE_URL), "mintwx-source");
         body.add_child(source);
+        const about = flow(false, "mintwx-links");
+        add(about, expanded(action(label("♥ Donar", "mintwx-small-label"), "Donar con PayPal", () => this.openDonation(), "mintwx-action")),
+            expanded(action(label("GitHub ↗", "mintwx-small-label"), "Ver el repositorio en GitHub", () => this.openRepo(), "mintwx-action")));
+        body.add_child(about);
     }
 
     applyGlass() {
